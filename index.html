@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Every Kuwait government tender, summarised in English and Arabic, with fit score, bond and deadline — every morning.">
+<link rel="canonical" href="https://kuwaittenderbrief.com/">
+<meta property="og:title" content="Kuwait Tender Brief"><meta property="og:description" content="Every Kuwait government tender, summarised in English and Arabic, with fit score, bond and deadline — every morning."><meta property="og:url" content="https://kuwaittenderbrief.com/">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Kuwait Tender Brief</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a morning brief. Dense, scannable cards with tender number, bond and deadline set in mono; bilingual lines paired, Arabic right-to-left. One accent (procurement green); amber is reserved for deadlines. */
+:root{
+  --bg:#f7f8f7; --card:#ffffff; --ink:#15201b; --ink-2:#44524b; --ink-3:#7a877f; --rule:#dde3df;
+  --acc:#0f6e56; --acc-soft:#e1f1eb; --due:#b2600c; --due-soft:#fdeedb; --new:#1f5fd6; --new-soft:#e7eefc;
+  --display:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif; --body:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif; --ar:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121715;--card:#1a211e;--ink:#eaf0ec;--ink-2:#b5c0b9;--ink-3:#7f8b84;--rule:#2a3330;--acc:#5fcfa8;--acc-soft:#153a2f;--due:#f0a35a;--due-soft:#3b2612;--new:#7ea6ff;--new-soft:#1b2a4a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121715;--card:#1a211e;--ink:#eaf0ec;--ink-2:#b5c0b9;--ink-3:#7f8b84;--rule:#2a3330;--acc:#5fcfa8;--acc-soft:#153a2f;--due:#f0a35a;--due-soft:#3b2612;--new:#7ea6ff;--new-soft:#1b2a4a;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.55;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+a{color:var(--acc)}
+.wrap{max-width:860px;margin:0 auto}
+[dir="rtl"]{font-family:var(--ar);text-align:right}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;border-bottom:1px solid var(--rule)}
+.brand{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--acc);display:inline-block}
+.top .ar{font-family:var(--ar);color:var(--ink-2);font-size:15px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.1;text-wrap:balance;margin:0;letter-spacing:-.015em}
+h1{font-size:clamp(32px,5.6vw,48px)}
+h2{font-size:clamp(24px,3.6vw,30px);margin-bottom:14px}
+h3{font-size:17px;font-weight:600;letter-spacing:0}
+p{margin:0 0 14px}
+.lead{font-size:18.5px;color:var(--ink-2);max-width:62ch}
+.ar-lead{font-family:var(--ar);font-size:19px;color:var(--ink-2);direction:rtl;text-align:right;margin-top:6px}
+section{padding-block:40px;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+.hero{padding-block:44px 36px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:16px;padding:13px 20px;border-radius:6px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--body)}
+.btn.primary{background:var(--acc);color:#fff}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.primary[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--acc-soft);outline-offset:2px}
+.price-note{font-size:14px;color:var(--ink-3)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{border:1px solid var(--rule);border-radius:6px;padding:12px 14px;background:var(--card);min-width:0}
+.kpi .v{font-family:var(--display);font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi .l{font-size:13px;color:var(--ink-3);margin-top:2px}
+.kpi.due .v{color:var(--due)}
+.kpi.new .v{color:var(--new)}
+.brief-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:baseline;margin-bottom:14px}
+.brief-head .date{font-family:var(--mono);font-size:13px;color:var(--ink-3)}
+.cards{display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:16px 18px;display:grid;gap:8px;min-width:0}
+.card .row1{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:13px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-family:var(--mono);font-size:12px;font-weight:500}
+.pill.fit{background:var(--acc-soft);color:var(--acc)}
+.pill.due{background:var(--due-soft);color:var(--due)}
+.pill.new{background:var(--new-soft);color:var(--new)}
+.card .ent{font-weight:600}
+.card .no{font-family:var(--mono);font-size:12.5px;color:var(--ink-3)}
+.card h3{margin:0}
+.card .ar{font-family:var(--ar);direction:rtl;text-align:right;color:var(--ink-2);font-size:15px}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--mono);font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.card .meta b{color:var(--ink);font-weight:500}
+.more{font-size:14px;color:var(--ink-3);margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:640px){.steps{grid-template-columns:1fr}}
+.step{border-top:2px solid var(--acc);padding-top:12px;min-width:0}
+.step .n{font-family:var(--mono);font-size:12px;color:var(--acc);letter-spacing:.06em}
+.step h3{margin-top:4px}
+.step p{color:var(--ink-2);font-size:15.5px;margin:4px 0 0}
+.step .ar{font-family:var(--ar);direction:rtl;text-align:right;font-size:15px;color:var(--ink-2);margin-top:6px}
+.cmp{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.cmp th{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.cmp td.m{font-family:var(--mono);font-size:13.5px;white-space:nowrap}
+.cmp tr.us td{background:var(--acc-soft)}
+.tbl{overflow-x:auto;border:1px solid var(--rule);border-radius:6px;background:var(--card)}
+.plan{background:var(--card);border:2px solid var(--acc);border-radius:8px;padding:22px 24px;display:grid;gap:10px;max-width:520px}
+.plan .p{font-family:var(--display);font-size:38px;font-weight:700;line-height:1}
+.plan .p small{font-family:var(--body);font-size:15px;font-weight:400;color:var(--ink-3)}
+.plan ul{margin:6px 0 0;padding-left:20px;display:grid;gap:6px;font-size:15.5px}
+.plan .ar{font-family:var(--ar);direction:rtl;text-align:right;color:var(--ink-2);font-size:15px}
+details{border-top:1px solid var(--rule);padding:12px 0}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-family:var(--mono);color:var(--ink-3)}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--ink-2);font-size:15.5px}
+details .ar{font-family:var(--ar);direction:rtl;text-align:right}
+footer{padding-top:28px;font-size:13.5px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.copy{display:inline-flex;align-items:center;gap:8px}
+.copy button{font:inherit;font-size:12px;padding:3px 8px;border:1px solid var(--rule);background:transparent;color:var(--ink-2);border-radius:4px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="brand"><span class="dot"></span>Kuwait Tender Brief</div>
+  <div class="ar" dir="rtl">موجز مناقصات الكويت</div>
+</header>
+
+<section class="hero">
+  <h1>Every Kuwait government tender, read for you, every morning.</h1>
+  <p class="ar-lead">كل مناقصات الجهاز المركزي والوزارات ونفط الكويت، ملخّصة بالإنجليزية والعربية، في بريدك قبل الدوام.</p>
+  <p class="lead" style="margin-top:12px">CAPT, the ministries, KOC and KNPC publish in Arabic across several portals. We read all of it daily and send you one email: a plain-language summary of each tender, a fit score against your business, and the bond, document fee and closing date pulled out so you never miss one.</p>
+  <div class="cta-row">
+    <a class="btn primary" id="cta-top" href="#plan">Start my brief — KD 25 / month</a>
+    <span class="price-note">Founding-member price, locked for life · cancel anytime</span>
+  </div>
+  <div class="kpis" id="kpis">
+    <div class="kpi"><div class="v">50</div><div class="l">open tenders on CAPT today</div></div>
+    <div class="kpi new"><div class="v">13</div><div class="l">published this morning</div></div>
+    <div class="kpi due"><div class="v">3</div><div class="l">close within 14 days</div></div>
+    <div class="kpi"><div class="v">24</div><div class="l">government entities</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="brief-head">
+    <h2 style="margin:0">This morning's brief — sample</h2>
+    <span class="date">Sunday 18 Oct 2026 · profile: facilities &amp; MEP maintenance, max bond KD 25,000</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="row1"><span class="pill fit">FIT 90</span><span class="pill due">CLOSES IN 9 DAYS</span><span class="ent">Abdullah Al-Salem University</span><span class="no">No. 14/2024/2025</span></div>
+      <h3>Replacement, maintenance and operation of air-handling units and AC compressors for seven buildings at the Khaldiya campus</h3>
+      <div class="ar">إحلال وصيانة وتشغيل وحدات مناولة الهواء وضواغط التكييف لمباني (11،2،10،35،31،32،12) بالخالدية</div>
+      <div class="meta"><span>Closes <b>27 Oct 2026</b></span><span>Bond <b>KD 6,000</b></span><span>Documents <b>KD 300</b></span><span>Open tender · not divisible</span></div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="pill fit">FIT 90</span><span class="pill due">CLOSES IN 16 DAYS</span><span class="ent">Ministry of Electricity, Water &amp; Renewable Energy</span><span class="no">No. و ك م /48/2025/2026</span></div>
+      <h3>Maintenance of fire-alarm and firefighting systems at the Shuaiba power generation and water distillation stations</h3>
+      <div class="ar">أعمال صيانة أنظمة الإنذار ومكافحة الحريق في محطات الشعيبة لتوليد القوى الكهربائية وتقطير المياه</div>
+      <div class="meta"><span>Closes <b>3 Nov 2026</b></span><span>Bond <b>KD 23,000</b></span><span>Documents <b>KD 1,000</b></span><span>Open tender · not divisible</span></div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="pill fit">FIT 90</span><span class="pill new">NEW TODAY</span><span class="ent">Ministry of Education</span><span class="no">No. م ع/9/2025/2026</span></div>
+      <h3>Maintenance, operation and upgrade of main servers and software in the central operations room, with technical support</h3>
+      <div class="ar">صيانة وتشغيل وتحديث أجهزة الخدمة الرئيسية والبرامج الملحقة في غرفة التشغيل الرئيسية مع تقديم الدعم الفني والتقني</div>
+      <div class="meta"><span>Closes <b>17 Nov 2026</b></span><span>Bond <b>KD 6,000</b></span><span>Documents <b>KD 300</b></span><span>Open tender · not divisible</span></div>
+    </div>
+    <div class="card">
+      <div class="row1"><span class="pill fit">FIT 90</span><span class="pill new">NEW TODAY</span><span class="ent">Supreme Council for Planning &amp; Development</span><span class="no">No. 1-2026/2027</span></div>
+      <h3>Cleaning, internal transport and waste disposal for the Council's headquarters building</h3>
+      <div class="ar">أعمال التنظيف و النقل الداخلي و التخلص من النفايات لمبنى الامانة العامة للمجلس الاعلى للتخطيط و التنمية</div>
+      <div class="meta"><span>Closes <b>22 Nov 2026</b></span><span>Bond <b>KD 6,000</b></span><span>Documents <b>KD 300</b></span><span>Open tender · not divisible</span></div>
+    </div>
+  </div>
+  <p class="more">+ 29 more matches for this profile, 13 new today across all sectors, and 3 closing within 14 days. Real tenders from the CAPT open-tenders list, read on 18 October 2026.</p>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Tell us what you sell</h3><p>Five fields: sectors, keywords, the entities you care about, your bond ceiling, and your email. Two minutes.</p><div class="ar">خمسة حقول: القطاعات، الكلمات المفتاحية، الجهات، سقف التأمين الأولي، وبريدك.</div></div>
+    <div class="step"><div class="n">2</div><h3>We read everything, daily</h3><p>CAPT open tenders and pre-tender notices, ministry portals, KOC and KNPC. Each tender is summarised in plain English and Arabic and scored against your profile.</p><div class="ar">نقرأ كل الجهات يومياً ونلخّص كل مناقصة ونقيّم مدى ملاءمتها لنشاطك.</div></div>
+    <div class="step"><div class="n">3</div><h3>One email before 7 am</h3><p>Best matches first, then what closes soon, then everything new. Bond, document fee and closing date on every line. No portal logins, no gazette.</p><div class="ar">بريد واحد قبل السابعة صباحاً: الأنسب لك أولاً، ثم ما يقفل قريباً، ثم كل الجديد.</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Compared to what you do now</h2>
+  <div class="tbl">
+    <table class="cmp">
+      <thead><tr><th>Option</th><th>What you get</th><th>Cost</th></tr></thead>
+      <tbody>
+        <tr><td>Staff member checks the portals</td><td>1–2 hours a day, Arabic only, misses weekend postings</td><td class="m">KD 300–450 / month</td></tr>
+        <tr><td>Translated gazette subscription</td><td>Weekly, English, no fit scoring, no bond or deadline extraction</td><td class="m">Subscription, quoted on request</td></tr>
+        <tr><td>Global tender-alert tool</td><td>Keyword alerts, Kuwait coverage marked "Arabic only", no summaries</td><td class="m">USD 160 / user / month</td></tr>
+        <tr><td>Bid-preparation consultancy (Saudi)</td><td>Full bid writing, 5 tenders a month</td><td class="m">SAR 2,490 / month</td></tr>
+        <tr class="us"><td><strong>Kuwait Tender Brief</strong></td><td>Daily, bilingual, summarised, fit-scored, every figure extracted and re-checked</td><td class="m"><strong>KD 25 / month</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="plan">
+  <h2>Founding membership</h2>
+  <div class="plan">
+    <div class="p">KD 25 <small>/ month · billed as USD 79 · cancel anytime</small></div>
+    <ul>
+      <li>Daily brief, English and Arabic, before 7 am Kuwait time</li>
+      <li>CAPT open tenders and pre-tender notices, ministry portals, KOC, KNPC</li>
+      <li>Fit score against your profile; change your profile any time by replying</li>
+      <li>Bond, document fee and closing date on every tender, verified before send</li>
+      <li>Founding price locked for life (standard price will be KD 39)</li>
+      <li>Saudi Etimad edition added at no extra cost when it launches</li>
+    </ul>
+    <div class="ar">السعر التأسيسي ثابت مدى الحياة. إلغاء في أي وقت.</div>
+    <div class="cta-row" style="margin-top:8px">
+      <a class="btn primary" id="cta-plan" href="#plan">Start my brief</a>
+      <span class="price-note">Card checkout via Paddle. First brief arrives the next morning.</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Questions · أسئلة</h2>
+  <details><summary>Is this official CAPT data?</summary><p>We read the public open-tenders list on capt.gov.kw and the other public portals every morning and extract the figures from the official listing. We are not affiliated with CAPT. The tender booklet (كراسة الشروط) is available only to registered suppliers and governs if anything differs.</p></details>
+  <details><summary>Do you write bids?</summary><p>No. We tell you what is out there, what fits, and when it closes. Bidding, pricing and registration stay with you.</p></details>
+  <details><summary>Can I get it in Arabic only, or English only?</summary><p>Yes. Reply to any brief and say which. Default is both, paired line by line.</p></details>
+  <details><summary>What about KOC, KNPC and KIPIC tenders?</summary><p>Included. The oil-sector companies publish through CAPT and their own portals; both are read.</p></details>
+  <details><summary>How accurate are the numbers?</summary><p>Bond, fee and closing date are extracted from the official listing and re-checked by a second pass before the email goes out. If we get one wrong, tell us and that month is free.</p></details>
+  <details><summary>Can I pay by KNET?</summary><p>Card checkout today. KNET is coming; founding members will be moved over at the same locked price.</p></details>
+  <details><summary dir="rtl">هل تكتبون العطاءات؟</summary><p class="ar">لا. نخبرك بما هو مطروح، وما يناسبك، ومتى يقفل. التسعير والتقديم والتسجيل يبقى عندك.</p></details>
+</section>
+
+<footer>
+  <div>© 2026 Kuwait Tender Brief · Not affiliated with the Central Agency for Public Tenders</div>
+  <div class="copy">Contact: <span id="mail">brief@kuwaittenderbrief.com</span><button type="button" id="copy-mail">Copy</button></div>
+<div> · <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/refunds.html">Refunds</a></div></footer>
+</div>
+<div class="toast" id="toast" role="status">Copied</div>
+
+<script>
+const CHECKOUT_URL = "";   // Paddle checkout link; empty = review mode
+const CONTACT_EMAIL = "brief@kuwaittenderbrief.com";
+(function(){
+  document.getElementById('mail').textContent = CONTACT_EMAIL;
+  ['cta-top','cta-plan'].forEach(id => {
+    const b = document.getElementById(id);
+    if (CHECKOUT_URL) { b.href = CHECKOUT_URL; b.target = "_blank"; b.rel = "noopener"; }
+    else { b.setAttribute('aria-disabled','true'); b.title = 'Checkout connects after review'; if (id==='cta-plan') b.addEventListener('click', e => e.preventDefault()); }
+  });
+  const toast = document.getElementById('toast');
+  document.getElementById('copy-mail').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(CONTACT_EMAIL); toast.textContent = 'Copied'; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents(document.getElementById('mail')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast.textContent = 'Selected — press copy'; }
+    toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 1600);
+  });
+})();
+</script>
+
+</body>
+</html>
