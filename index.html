@@ -45,6 +45,15 @@ section:last-of-type{border-bottom:0}
 .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:16px;padding:13px 20px;border-radius:6px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--body)}
 .btn.primary{background:var(--acc);color:#fff}
 .btn.primary:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;color:var(--acc);border-color:var(--acc)}
+.packs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.packs{grid-template-columns:1fr}}
+.pack{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:22px 24px;display:grid;gap:10px;align-content:start}
+.pack .p{font-family:var(--display);font-size:30px;font-weight:700;line-height:1}
+.pack .p small{font-family:var(--body);font-size:14px;font-weight:400;color:var(--ink-3)}
+.pack ul{margin:6px 0 0;padding-left:20px;display:grid;gap:6px;font-size:15.5px}
+.pack .ar{font-family:var(--ar);direction:rtl;text-align:right;color:var(--ink-2);font-size:15px}
+.pack .btn{justify-self:start}
 .btn.primary[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
 .btn:focus-visible{outline:3px solid var(--acc-soft);outline-offset:2px}
 .price-note{font-size:14px;color:var(--ink-3)}
@@ -113,9 +122,10 @@ footer{padding-top:28px;font-size:13.5px;color:var(--ink-3);display:flex;flex-wr
 <section class="hero">
   <h1>Every Kuwait government tender, read for you, every morning.</h1>
   <p class="ar-lead">كل مناقصات الجهاز المركزي والوزارات ونفط الكويت، ملخّصة بالإنجليزية والعربية، في بريدك قبل الدوام.</p>
-  <p class="lead" style="margin-top:12px">CAPT, the ministries, KOC and KNPC publish in Arabic across several portals. We read all of it daily and send you one email: a plain-language summary of each tender, a fit score against your business, and the bond, document fee and closing date pulled out so you never miss one.</p>
+  <p class="lead" style="margin-top:12px">CAPT, the ministries, KOC and KNPC publish in Arabic across several portals, and from late December 2026 purchases up to KD 1 million per year move out of CAPT into each ministry's own "practice" notices. We read all of it daily and send you one email: a plain-language summary of each tender and practice, a fit score against your business, and the bond, document fee and closing date pulled out so you never miss one.</p>
   <div class="cta-row">
-    <a class="btn primary" id="cta-top" href="#plan">Start my brief — KD 25 / month</a>
+    <a class="btn primary" id="cta-top" href="#plan">Start my brief — KD 10 / month</a>
+    <a class="btn ghost" href="#packs">Registration and bid packs</a>
     <span class="price-note">Founding-member price, locked for life · cancel anytime</span>
   </div>
   <div class="kpis" id="kpis">
@@ -179,28 +189,59 @@ footer{padding-top:28px;font-size:13.5px;color:var(--ink-3);display:flex;flex-wr
         <tr><td>Translated gazette subscription</td><td>Weekly, English, no fit scoring, no bond or deadline extraction</td><td class="m">Subscription, quoted on request</td></tr>
         <tr><td>Global tender-alert tool</td><td>Keyword alerts, Kuwait coverage marked "Arabic only", no summaries</td><td class="m">USD 160 / user / month</td></tr>
         <tr><td>Bid-preparation consultancy (Saudi)</td><td>Full bid writing, 5 tenders a month</td><td class="m">SAR 2,490 / month</td></tr>
-        <tr class="us"><td><strong>Kuwait Tender Brief</strong></td><td>Daily, bilingual, summarised, fit-scored, every figure extracted and re-checked</td><td class="m"><strong>KD 25 / month</strong></td></tr>
+        <tr class="us"><td><strong>Kuwait Tender Brief</strong></td><td>Daily, bilingual, summarised, fit-scored, every figure extracted and re-checked</td><td class="m"><strong>KD 10 / month</strong></td></tr>
       </tbody>
     </table>
   </div>
 </section>
 
+<section id="packs">
+  <h2>When you are ready to bid</h2>
+  <p class="lead">Two fixed-price packs for the paperwork that stops good suppliers from bidding. We prepare; you sign. Under the amended Tenders Law, commission agents are banned from public contracting; a document-preparation service working for you is not an agent, and your name stays on every page.</p>
+  <p class="ar-lead">حزمتان بسعر ثابت: ملف التسجيل والتصنيف لدى الجهاز المركزي، وملف العطاء كاملاً. نحن نجهّز وأنت توقّع.</p>
+  <div class="packs" style="margin-top:18px">
+    <div class="pack">
+      <div class="p">KD 95 <small>· Registration-Readiness Pack</small></div>
+      <ul>
+        <li>CAPT registration and classification checklist for your category, nothing missing on the day</li>
+        <li>Authorised-signatory and company forms pre-filled from your licence and articles</li>
+        <li>Every document routed to an accredited translator with the Arabic version checked before submission</li>
+        <li>Follow-up schedule until your registration number is issued</li>
+      </ul>
+      <div class="ar">قائمة التسجيل والتصنيف، النماذج معبأة، الترجمة المعتمدة منسّقة، ومتابعة حتى صدور رقم التسجيل.</div>
+      <a class="btn primary" id="cta-pack-reg" href="mailto:brief@kuwaittender.example?subject=Registration-Readiness%20Pack">Order the registration pack</a>
+    </div>
+    <div class="pack">
+      <div class="p">KD 250 <small>· Bid Pack, per tender</small></div>
+      <ul>
+        <li>Tender conditions read and turned into a document-by-document checklist</li>
+        <li>Your bid file assembled in the required order, Arabic and English where the booklet asks</li>
+        <li>Bid-bond validity tracked against the 90-day rule, with renewal reminders</li>
+        <li>Pricing, technical content and signatures stay yours; we never submit on your behalf</li>
+      </ul>
+      <div class="ar">كراسة الشروط إلى قائمة مستندات، ملف العطاء مرتّب، ومتابعة صلاحية التأمين الأولي. التسعير والتوقيع يبقى عندك.</div>
+      <a class="btn primary" id="cta-pack-bid" href="mailto:brief@kuwaittender.example?subject=Bid%20Pack">Order a bid pack</a>
+    </div>
+  </div>
+  <p class="price-note" style="margin-top:12px">Payment by KNET or card after we confirm scope. Translator and government fees are paid by you directly.</p>
+</section>
+
 <section id="plan">
   <h2>Founding membership</h2>
   <div class="plan">
-    <div class="p">KD 25 <small>/ month · billed as USD 79 · cancel anytime</small></div>
+    <div class="p">KD 10 <small>/ month · cancel anytime</small></div>
     <ul>
       <li>Daily brief, English and Arabic, before 7 am Kuwait time</li>
-      <li>CAPT open tenders and pre-tender notices, ministry portals, KOC, KNPC</li>
+      <li>CAPT open tenders and pre-tender notices, ministry practice notices, KOC, KNPC</li>
       <li>Fit score against your profile; change your profile any time by replying</li>
       <li>Bond, document fee and closing date on every tender, verified before send</li>
-      <li>Founding price locked for life (standard price will be KD 39)</li>
+      <li>Founding price locked for life (standard price will be KD 25)</li>
       <li>Saudi Etimad edition added at no extra cost when it launches</li>
     </ul>
     <div class="ar">السعر التأسيسي ثابت مدى الحياة. إلغاء في أي وقت.</div>
     <div class="cta-row" style="margin-top:8px">
       <a class="btn primary" id="cta-plan" href="#plan">Start my brief</a>
-      <span class="price-note">Card checkout via Paddle. First brief arrives the next morning.</span>
+      <span class="price-note">KNET or card. First brief arrives the next morning.</span>
     </div>
   </div>
 </section>
@@ -208,12 +249,13 @@ footer{padding-top:28px;font-size:13.5px;color:var(--ink-3);display:flex;flex-wr
 <section>
   <h2>Questions · أسئلة</h2>
   <details><summary>Is this official CAPT data?</summary><p>We read the public open-tenders list on capt.gov.kw and the other public portals every morning and extract the figures from the official listing. We are not affiliated with CAPT. The tender booklet (كراسة الشروط) is available only to registered suppliers and governs if anything differs.</p></details>
-  <details><summary>Do you write bids?</summary><p>No. We tell you what is out there, what fits, and when it closes. Bidding, pricing and registration stay with you.</p></details>
+  <details><summary>Do you write bids?</summary><p>No. The brief tells you what is out there, what fits, and when it closes. The packs prepare the paperwork around a bid: the CAPT registration file, the document checklist from the tender booklet, the assembled file and the bond tracker. Pricing, technical content, signatures and submission stay with you.</p></details>
+  <details><summary>What changes with the amended Tenders Law?</summary><p>Law 94/2026, in force from late December 2026, lets each government entity buy directly up to KD 1 million a year for the same items without going through CAPT, bans local or commission agents in public contracting, gives SMEs a 10% price preference and simplified Category-4 entry, and requires contractors to subcontract 30% of works locally. More buying will appear as ministry practice notices rather than gazette tenders; the brief covers both.</p></details>
+  <details><summary>How do I pay?</summary><p>Request an invoice; it arrives by email within the hour in working hours. Pay by bank transfer (KNET and card links are coming for founding members at the same locked price). Delivery starts when the transfer is confirmed.</p></details>
   <details><summary>Can I get it in Arabic only, or English only?</summary><p>Yes. Reply to any brief and say which. Default is both, paired line by line.</p></details>
   <details><summary>What about KOC, KNPC and KIPIC tenders?</summary><p>Included. The oil-sector companies publish through CAPT and their own portals; both are read.</p></details>
   <details><summary>How accurate are the numbers?</summary><p>Bond, fee and closing date are extracted from the official listing and re-checked by a second pass before the email goes out. If we get one wrong, tell us and that month is free.</p></details>
-  <details><summary>Can I pay by KNET?</summary><p>Card checkout today. KNET is coming; founding members will be moved over at the same locked price.</p></details>
-  <details><summary dir="rtl">هل تكتبون العطاءات؟</summary><p class="ar">لا. نخبرك بما هو مطروح، وما يناسبك، ومتى يقفل. التسعير والتقديم والتسجيل يبقى عندك.</p></details>
+  <details><summary dir="rtl">هل تكتبون العطاءات؟</summary><p class="ar">لا. الموجز يخبرك بما هو مطروح وما يناسبك ومتى يقفل، والحزمتان تجهّزان أوراق التسجيل وملف العطاء. التسعير والمحتوى الفني والتوقيع والتقديم يبقى عندك.</p></details>
 </section>
 
 <footer>
@@ -224,10 +266,12 @@ footer{padding-top:28px;font-size:13.5px;color:var(--ink-3);display:flex;flex-wr
 <div class="toast" id="toast" role="status">Copied</div>
 
 <script>
-const CHECKOUT_URL = "";   // Paddle checkout link; empty = review mode
+const CHECKOUT_URL = "https://pay-beryl-ten.vercel.app/request?product=brief";
 const CONTACT_EMAIL = "brief@kuwaittenderbrief.com";
 (function(){
   document.getElementById('mail').textContent = CONTACT_EMAIL;
+  document.getElementById('cta-pack-reg').href = 'https://pay-beryl-ten.vercel.app/request?product=pack95';
+  document.getElementById('cta-pack-bid').href = 'https://pay-beryl-ten.vercel.app/request?product=pack250';
   ['cta-top','cta-plan'].forEach(id => {
     const b = document.getElementById(id);
     if (CHECKOUT_URL) { b.href = CHECKOUT_URL; b.target = "_blank"; b.rel = "noopener"; }
